@@ -1,8 +1,8 @@
 # 注意：版本号应与 VERSION 文件保持一致
 # 更新步骤：1. 修改 VERSION 文件 2. 更新此文件的 version 和 sha256
 cask "x-island" do
-  version "2.4.4"
-  sha256 "4658e66fb39dcdd028a6ad7412fc41086222ee7f115e0f9ec9322a6fef037ec1"
+  version "2.5.0"
+  sha256 "65cab094cb02c4489e10387efee1d02850e9df6950c07c05336a279457260659"
 
   url "https://github.com/Meteorkid/XIsland/releases/download/v#{version}/XIsland-#{version}.dmg",
       verified: "github.com/Meteorkid/XIsland/"
@@ -22,5 +22,11 @@ cask "x-island" do
   zap trash: [
     "~/.xisland",
     "~/Library/Preferences/dev.xisland.app.plist",
+    "~/Library/Application Support/XIsland",
+    # 2.2.0 及更早版本使用的通用 SwiftData 路径；迁移失败或用户回退时可能仍存在。
+    "~/Library/Application Support/default.store",
+    "~/Library/Application Support/default.store-wal",
+    "~/Library/Application Support/default.store-shm",
+    "~/Library/Application Support/HistoryBackups",
   ]
 end
