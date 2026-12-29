@@ -28,4 +28,14 @@ cask "x-island" do
     "~/Library/Application Support/default.store-shm",
     "~/Library/Application Support/HistoryBackups",
   ]
+
+  caveats <<~EOS
+    X Island uses a persistent self-signed certificate and is not notarized by Apple.
+    If macOS blocks the first launch ("damaged" or "developer cannot be verified"), run:
+
+      xattr -cr "/Applications/X Island.app"
+
+    Website & 7-day trial: https://www.imagentx.top/en/products/xisland?utm_source=homebrew
+    Note: Independent of xisland.app.
+  EOS
 end
