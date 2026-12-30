@@ -1,8 +1,8 @@
 # 注意：版本号应与 VERSION 文件保持一致
 # 更新步骤：1. 修改 VERSION 文件 2. 更新此文件的 version 和 sha256
 cask "x-island" do
-  version "3.0.1"
-  sha256 "4ec67a282519d37ddf16bbf50e27dd53252152716d0298878051b0b63c2eb75e"
+  version "3.1.0"
+  sha256 "6769bbdd606c4eac7f5e130cd5ea0ac6dac8121364b3a287262177cb84691077"
 
   url "https://github.com/Meteorkid/XIsland/releases/download/v#{version}/XIsland-#{version}.dmg"
   name "X Island"
@@ -28,14 +28,4 @@ cask "x-island" do
     "~/Library/Application Support/default.store-shm",
     "~/Library/Application Support/HistoryBackups",
   ]
-
-  caveats <<~EOS
-    X Island uses a persistent self-signed certificate and is not notarized by Apple.
-    If macOS blocks the first launch ("damaged" or "developer cannot be verified"), run:
-
-      xattr -cr "/Applications/X Island.app"
-
-    Website & 7-day trial: https://www.imagentx.top/en/products/xisland?utm_source=homebrew
-    Note: Independent of xisland.app.
-  EOS
 end
